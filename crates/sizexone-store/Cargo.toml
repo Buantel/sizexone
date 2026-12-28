@@ -12,7 +12,7 @@ postcard = { version = "1", features = ["use-std"] }
 serde.workspace = true
 serde_json.workspace = true
 sizexone-core.workspace = true
-zstd = "0.13"
+zstd = "0.14"
 
 [dev-dependencies]
 tempfile = "3"
