@@ -1,8 +1,8 @@
 name: CI
 
-# Runs on pull requests and on demand. Add `push` once the repository is public,
-# where GitHub-hosted runners are free.
 on:
+  push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
