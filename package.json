@@ -1,0 +1,12 @@
+{
+  "name": "sizexone",
+  "private": true,
+  "license": "MIT OR Apache-2.0",
+  "scripts": {
+    "dev:desktop": "pnpm --filter @sizexone/desktop tauri dev",
+    "build:desktop": "pnpm --filter @sizexone/desktop tauri build --no-bundle",
+    "build:installer": "pnpm --filter @sizexone/desktop tauri build --bundles nsis",
+    "test": "cargo test --workspace && pnpm --filter @sizexone/desktop test"
+  },
+  "packageManager": "pnpm@11.9.0"
+}
