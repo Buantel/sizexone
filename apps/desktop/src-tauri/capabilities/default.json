@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "The UI can only call SizeXOne's own commands",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

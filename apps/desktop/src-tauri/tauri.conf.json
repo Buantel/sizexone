@@ -1,0 +1,20 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "SizeXOne",
+  "identifier": "com.buantel.sizexone",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://localhost:5317",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      { "title": "SizeXOne", "width": 1280, "height": 820, "minWidth": 940, "minHeight": 620, "backgroundColor": "#0F1419" }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost; object-src 'none'; frame-src 'none'"
+    }
+  },
+  "bundle": { "active": true, "targets": ["nsis"], "publisher": "Buantel", "shortDescription": "Local-first disk space analyzer", "icon": ["icons/32x32.png", "icons/128x128.png", "icons/icon.ico"] }
+}
