@@ -2,12 +2,22 @@ name: Release
 
 # Builds the Windows installer, portable app and CLI for a version tag
 # (v*), and publishes them with SHA256 sums as a GitHub pre-release.
+# Run it by pushing a tag, or by hand with a tag name (the tag is then
+# created on the commit the run builds).
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Version tag to release, for example v0.1.0"
+        required: true
 
 permissions:
   contents: write
+
+env:
+  TAG: ${{ github.event.inputs.tag || github.ref_name }}
 
 jobs:
   windows:
@@ -26,7 +36,7 @@ jobs:
       - name: Collect files and checksums
         shell: pwsh
         run: |
-          $v = "${{ github.ref_name }}".TrimStart("v")
+          $v = "${{ env.TAG }}".TrimStart("v")
           New-Item -ItemType Directory -Force dist-release | Out-Null
           Copy-Item "target/release/bundle/nsis/*-setup.exe" "dist-release/SizeXOne_${v}_x64-setup.exe"
           Copy-Item "target/release/sizexone.exe" "dist-release/SizeXOne_${v}_x64-portable.exe"
@@ -40,12 +50,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $tag = "${{ github.ref_name }}"
+          $tag = "${{ env.TAG }}"
           $notes = ".github/release-notes/$tag.md"
           if (-not (Test-Path $notes)) { $notes = $null }
           $files = Get-ChildItem dist-release -File | ForEach-Object { $_.FullName }
           if ($notes) {
-            gh release create $tag @files --title "SizeXOne $($tag.TrimStart('v'))" --notes-file $notes --prerelease
+            gh release create $tag @files --target $env:GITHUB_SHA --title "SizeXOne $($tag.TrimStart('v'))" --notes-file $notes --prerelease
           } else {
-            gh release create $tag @files --title "SizeXOne $($tag.TrimStart('v'))" --generate-notes --prerelease
+            gh release create $tag @files --target $env:GITHUB_SHA --title "SizeXOne $($tag.TrimStart('v'))" --generate-notes --prerelease
           }
